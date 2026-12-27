@@ -1,8 +1,29 @@
 {
     "name": "boolbase",
     "version": "2.0.0",
-    "type": "module",
     "description": "two functions: One that returns true, one that returns false",
+    "keywords": [
+        "boolean",
+        "function"
+    ],
+    "homepage": "https://github.com/fb55/boolbase",
+    "bugs": {
+        "url": "https://github.com/fb55/boolbase/issues"
+    },
+    "license": "ISC",
+    "author": "Felix Boehm <me@feedic.com>",
+    "repository": {
+        "type": "git",
+        "url": "https://github.com/fb55/boolbase"
+    },
+    "funding": {
+        "type": "github",
+        "url": "https://github.com/sponsors/fb55"
+    },
+    "files": [
+        "dist"
+    ],
+    "type": "module",
     "main": "dist/index.js",
     "types": "dist/index.d.ts",
     "exports": {
@@ -11,45 +32,26 @@
             "default": "./dist/index.js"
         }
     },
-    "files": [
-        "dist"
-    ],
     "scripts": {
         "build": "tsc -p tsconfig.build.json",
-        "format": "npm run lint:ox -- --fix",
-        "lint": "npm run lint:ox && npm run lint:ts",
+        "format": "npm run lint:ox -- --fix && npm run format:ox",
+        "format:ox": "oxfmt",
+        "lint": "npm run lint:ox && npm run lint:ts && npm run format:ox -- --check",
         "lint:ox": "oxlint",
         "lint:ts": "tsc",
         "prepare": "npm run build",
         "test": "npm run test:vi && npm run lint",
         "test:vi": "vitest run"
     },
-    "repository": {
-        "type": "git",
-        "url": "https://github.com/fb55/boolbase"
-    },
-    "keywords": [
-        "boolean",
-        "function"
-    ],
-    "author": "Felix Boehm <me@feedic.com>",
-    "license": "ISC",
-    "bugs": {
-        "url": "https://github.com/fb55/boolbase/issues"
-    },
-    "homepage": "https://github.com/fb55/boolbase",
-    "engines": {
-        "node": ">=20.19.0"
-    },
-    "funding": {
-        "type": "github",
-        "url": "https://github.com/sponsors/fb55"
-    },
     "devDependencies": {
         "@types/node": "^26.6.12",
+        "oxfmt": "^0.84.0",
         "oxlint": "^1.99.0",
         "oxlint-tsgolint": "^7.1.2000",
         "typescript": "~7.1.2",
         "vitest": "^5.1.2"
+    },
+    "engines": {
+        "node": ">=20.19.0"
     }
 }
