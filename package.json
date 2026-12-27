@@ -12,9 +12,7 @@
         }
     },
     "files": [
-        "dist",
-        "src",
-        "!**/*.spec.ts"
+        "dist"
     ],
     "scripts": {
         "build": "tsc",
