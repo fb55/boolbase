@@ -15,10 +15,10 @@
         "dist"
     ],
     "scripts": {
-        "build": "tsc",
-        "lint:ts": "tsc --noEmit",
-        "test": "npm run test:vi && npm run lint:ts",
+        "build": "tsc -p tsconfig.build.json",
+        "lint:ts": "tsc",
         "prepare": "npm run build",
+        "test": "npm run test:vi && npm run lint:ts",
         "test:vi": "vitest run"
     },
     "repository": {
@@ -43,6 +43,7 @@
         "url": "https://github.com/sponsors/fb55"
     },
     "devDependencies": {
+        "@types/node": "^26.6.12",
         "typescript": "^5.9.3",
         "vitest": "^5.1.2"
     }
