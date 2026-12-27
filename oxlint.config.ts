@@ -38,7 +38,7 @@ const toolingImports = [
  * @param rules - The names of the rules.
  * @returns The rules, each turned off.
  */
-function off(...rules: string[]): Record<string, "off"> {
+function off(...rules: readonly string[]): Record<string, "off"> {
     return Object.fromEntries(rules.map((rule) => [rule, "off"]));
 }
 
@@ -130,12 +130,15 @@ export default defineConfig({
         "vitest/consistent-test-it": ["error", { fn: "it" }],
 
         // Opt in to individual restriction rules.
+        complexity: "error",
         "no-alert": "error",
+        "no-bitwise": "error",
         "no-console": "error",
         "no-div-regex": "error",
         "no-empty": "error",
         "no-empty-function": "error",
         "no-implicit-globals": "error",
+        "no-param-reassign": "error",
         "no-proto": "error",
         "no-regex-spaces": "error",
         "no-restricted-globals": "error",
@@ -152,12 +155,14 @@ export default defineConfig({
         "import/no-webpack-loader-syntax": "error",
         "import/unambiguous": "error",
         "jsdoc/check-access": "error",
+        "jsdoc/empty-tags": "error",
         "node/handle-callback-err": "error",
         "node/no-new-require": "error",
         "node/no-path-concat": "error",
         "node/no-process-env": "error",
         "oxc/bad-bitwise-operator": "error",
         "oxc/no-barrel-file": "error",
+        "oxc/no-const-enum": "error",
         "promise/catch-or-return": "error",
         "promise/spec-only": "error",
         "typescript/explicit-module-boundary-types": "error",
@@ -173,13 +178,16 @@ export default defineConfig({
         "typescript/no-var-requires": "error",
         "typescript/prefer-literal-enum-member": "error",
         "typescript/use-unknown-in-catch-callback-variable": "error",
+        "unicorn/import-style": "error",
         "unicorn/no-abusive-eslint-disable": "error",
         "unicorn/no-anonymous-default-export": "error",
         "unicorn/no-array-for-each": "error",
+        "unicorn/no-array-reduce": ["error", { allowSimpleOperations: true }],
         "unicorn/no-document-cookie": "error",
         "unicorn/no-length-as-slice-end": "error",
         "unicorn/no-magic-array-flat-depth": "error",
         "unicorn/no-process-exit": "error",
+        "unicorn/no-useless-iterator-to-array": "error",
         "unicorn/prefer-modern-math-apis": "error",
         "unicorn/prefer-module": "error",
         "unicorn/prefer-node-protocol": "error",
@@ -190,18 +198,18 @@ export default defineConfig({
         // Use the type-aware rule so returning an existing promise also counts.
         "require-await": "off",
         "typescript/require-await": "error",
-        // Orders that do not follow the code's structure.
-        ...off("sort-keys"),
-        // Leave export order and module structure to each file.
+        "vitest/prefer-expect-assertions": [
+            "error",
+            { onlyFunctionsWithAsyncKeyword: true },
+        ],
+        // The public API is the two named functions.
         ...off("import/no-named-export", "import/group-exports"),
-        // TypeScript declares types for parameters and returns.
+        // TypeScript has the types, and JSDoc copies of them would go stale.
         ...off("jsdoc/require-param-type", "jsdoc/require-returns-type"),
-        // Keep existing parameter types.
-        ...off("typescript/prefer-readonly-parameter-types"),
-        // Keep Vitest's explicit imports and exact assertions: the functions return `true` and `false` themselves.
         ...off(
-            "vitest/prefer-expect-assertions",
+            // Contradicts vitest/prefer-importing-vitest-globals.
             "vitest/no-importing-vitest-globals",
+            // Contradict vitest/prefer-strict-boolean-matchers; the functions return `true` and `false` themselves.
             "vitest/prefer-to-be-truthy",
             "vitest/prefer-to-be-falsy",
         ),
@@ -226,6 +234,11 @@ export default defineConfig({
                     },
                 ],
             },
+        },
+        {
+            files: ["*.config.ts"],
+            // Rules and options are grouped by topic, not sorted.
+            rules: off("sort-keys"),
         },
     ],
 });
