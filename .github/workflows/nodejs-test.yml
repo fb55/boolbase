@@ -1,0 +1,52 @@
+name: Node.js CI
+
+on:
+    push:
+        branches-ignore:
+            - "dependabot/**"
+    pull_request:
+
+env:
+    CI: true
+    FORCE_COLOR: 2
+
+permissions:
+    contents: read
+
+jobs:
+    lint:
+        runs-on: ubuntu-latest
+        steps:
+            - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+            - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+              with:
+                  node-version: lts/*
+                  cache: npm
+            - run: npm ci
+            - run: npm run lint
+
+    test:
+        name: Node ${{ matrix.node }}
+        runs-on: ubuntu-latest
+
+        strategy:
+            fail-fast: false
+            matrix:
+                node:
+                    - 20
+                    - 22
+                    - 24
+                    - 26
+                    - "lts/*"
+
+        steps:
+            - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+            - name: Use Node.js ${{ matrix.node }}
+              uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+              with:
+                  node-version: ${{ matrix.node }}
+                  cache: npm
+            - run: npm ci
+            - run: npm run build --if-present
+            - name: Run tests
+              run: npm run test:vi
