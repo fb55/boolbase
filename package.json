@@ -21,7 +21,8 @@
         "url": "https://github.com/sponsors/fb55"
     },
     "files": [
-        "dist"
+        "dist",
+        "!**/*.map"
     ],
     "type": "module",
     "main": "dist/index.js",
