@@ -1,4 +1,5 @@
 # boolbase
+
 This very simple module provides two basic functions, one that always returns true (`trueFunc`) and one that always returns false (`falseFunc`).
 
 ### Why is this needed?
