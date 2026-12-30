@@ -1,3 +1,4 @@
+// oxlint-disable-next-line import/no-nodejs-modules -- The configuration runs in Node.js.
 import { builtinModules } from "node:module";
 
 import { defineConfig } from "oxlint";
@@ -193,17 +194,13 @@ export default defineConfig({
         "unicorn/prefer-node-protocol": "error",
         "unicorn/prefer-number-properties": "error",
 
-        // The configuration may import Node.js modules; the published source may not (below).
-        ...off("import/no-nodejs-modules"),
-        // Use the type-aware rule so returning an existing promise also counts.
+        // The type-aware rule below also accepts functions that return a promise.
         "require-await": "off",
         "typescript/require-await": "error",
         "vitest/prefer-expect-assertions": [
             "error",
             { onlyFunctionsWithAsyncKeyword: true },
         ],
-        // The public API is the two named functions.
-        ...off("import/no-named-export", "import/group-exports"),
         // TypeScript has the types, and JSDoc copies of them would go stale.
         ...off("jsdoc/require-param-type", "jsdoc/require-returns-type"),
         ...off(
@@ -220,7 +217,6 @@ export default defineConfig({
             files: ["src/**/*.ts"],
             excludeFiles: ["**/*.spec.ts"],
             rules: {
-                "import/no-nodejs-modules": "error",
                 "no-restricted-imports": [
                     "error",
                     {
